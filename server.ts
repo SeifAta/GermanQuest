@@ -2,7 +2,6 @@ import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
-import { createServer as createViteServer } from 'vite';
 import {
   formatGeminiError,
   getAiClient,
@@ -1168,9 +1167,10 @@ app.post('/api/vocabulary/check-sentence', async (req: Request, res: Response) =
 });
 
 async function startServer() {
-  const port = 3000;
+  const port = Number(process.env.PORT) || 3000;
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
