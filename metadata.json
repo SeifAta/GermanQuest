@@ -1,0 +1,6 @@
+{
+  "name": "DeutschQuest",
+  "description": "Your personal AI German coach for pronunciation mastery, grammar discovery, adaptive conversations, and course-grounded practice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

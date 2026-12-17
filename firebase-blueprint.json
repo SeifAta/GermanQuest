@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, onboarding preferences, and cumulative DeutschQuest progress.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "level": { "type": "string", "enum": ["A0", "A1", "A2", "B1", "B2", "C1", "C2", "unsure"] },
+        "primaryGoal": { "type": "string", "maxLength": 200 },
+        "explanationLanguage": { "type": "string", "maxLength": 40 },
+        "dailyTargetMinutes": { "type": "integer" },
+        "currentCourseTopics": { "type": "string", "maxLength": 500 },
+        "preferredAccent": { "type": "string", "maxLength": 60 },
+        "onboardingComplete": { "type": "boolean" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastPracticeDate": { "type": "string", "maxLength": 20 },
+        "totalPracticeMinutes": { "type": "integer" },
+        "weeklyMinutes": { "type": "array" },
+        "pronunciationScores": { "type": "array" },
+        "conversationsCompleted": { "type": "integer" },
+        "listeningScoreSum": { "type": "integer" },
+        "listeningAttempts": { "type": "integer" },
+        "unlockedCities": { "type": "array" },
+        "earnedBadges": { "type": "array" },
+        "dailyMissionDate": { "type": "string", "maxLength": 20 },
+        "dailyMissionStepsDone": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "level",
+        "primaryGoal",
+        "explanationLanguage",
+        "dailyTargetMinutes",
+        "preferredAccent",
+        "onboardingComplete",
+        "xp",
+        "streak",
+        "totalPracticeMinutes",
+        "weeklyMinutes",
+        "pronunciationScores",
+        "conversationsCompleted",
+        "listeningScoreSum",
+        "listeningAttempts",
+        "unlockedCities",
+        "earnedBadges",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseLesson": {
+      "title": "CourseLesson",
+      "description": "Uploaded course notes or textbook pages structured into grounded lessons.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sourceType": { "type": "string", "enum": ["pdf", "image", "text", "notes"] },
+        "sourceLabel": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "rawExcerpt": { "type": "string", "maxLength": 4000 },
+        "explanation": { "type": "string", "maxLength": 4000 },
+        "aiNotes": { "type": "string", "maxLength": 4000 },
+        "vocabulary": { "type": "array" },
+        "grammarRules": { "type": "array" },
+        "exampleSentences": { "type": "array" },
+        "verbConjugations": { "type": "array" },
+        "importantExpressions": { "type": "array" },
+        "commonMistakes": { "type": "array" },
+        "pronunciationChallenges": { "type": "array" },
+        "completedSections": { "type": "array" },
+        "assessmentScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "sourceType", "sourceLabel", "createdAt", "updatedAt"]
+    },
+    "VocabCard": {
+      "title": "VocabCard",
+      "description": "Spaced-repetition German vocabulary card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "german": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "english": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "article": { "type": "string", "maxLength": 10 },
+        "plural": { "type": "string", "maxLength": 120 },
+        "partOfSpeech": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "example": { "type": "string", "maxLength": 300 },
+        "exampleTranslation": { "type": "string", "maxLength": 300 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "intervalDays": { "type": "number" },
+        "repetitions": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "nextReviewAt": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "german",
+        "english",
+        "partOfSpeech",
+        "category",
+        "intervalDays",
+        "repetitions",
+        "easeFactor",
+        "nextReviewAt",
+        "correctCount",
+        "incorrectCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Tracked learner mistake with frequency and spaced repetition metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": {
+          "type": "string",
+          "enum": ["Grammar", "Vocabulary", "Pronunciation", "Word order", "Spelling", "Listening comprehension"]
+        },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "userAnswer": { "type": "string", "maxLength": 500 },
+        "expectedAnswer": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "explanation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "frequency": { "type": "integer" },
+        "successfulCorrections": { "type": "integer" },
+        "masteryLevel": { "type": "integer" },
+        "intervalDays": { "type": "number" },
+        "nextReviewAt": { "type": "integer" },
+        "lastOccurrenceAt": { "type": "integer" },
+        "lastRevisionAt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "category",
+        "topic",
+        "prompt",
+        "expectedAnswer",
+        "explanation",
+        "frequency",
+        "successfulCorrections",
+        "masteryLevel",
+        "intervalDays",
+        "nextReviewAt",
+        "lastOccurrenceAt",
+        "lastRevisionAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PronunciationAttempt": {
+      "title": "PronunciationAttempt",
+      "description": "Recorded pronunciation evaluation and coaching feedback.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetText": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "recognizedText": { "type": "string", "maxLength": 600 },
+        "difficulty": { "type": "string", "enum": ["sounds", "words", "sentences", "paragraphs", "spontaneous"] },
+        "intelligibilityScore": { "type": "integer" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "understoodCorrectly": { "type": "string", "maxLength": 600 },
+        "likelyIssues": { "type": "array" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "articulationTip": { "type": "string", "maxLength": 800 },
+        "suggestedExercise": { "type": "string", "maxLength": 600 },
+        "dimensions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "targetText",
+        "recognizedText",
+        "difficulty",
+        "intelligibilityScore",
+        "confidence",
+        "createdAt"
+      ]
+    },
+    "GrammarProgress": {
+      "title": "GrammarProgress",
+      "description": "Per-topic grammar discovery and mastery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "masteryScore": { "type": "integer" },
+        "exercisesCompleted": { "type": "integer" },
+        "correctStreak": { "type": "integer" },
+        "discoveryCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "topicId",
+        "topicTitle",
+        "masteryScore",
+        "exercisesCompleted",
+        "correctStreak",
+        "discoveryCompleted",
+        "updatedAt"
+      ]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "Completed Conversation Arena session summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scenario": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["practice", "immersion"] },
+        "level": { "type": "string", "maxLength": 20 },
+        "turnsCount": { "type": "integer" },
+        "vocabularyLearned": { "type": "array" },
+        "grammarMistakes": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "scenario", "mode", "level", "turnsCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile and cumulative learning telemetry"
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CourseLesson" },
+      "description": "Uploaded course materials organized into lessons"
+    },
+    "/users/{userId}/vocab/{vocabId}": {
+      "schema": { "$ref": "#/entities/VocabCard" },
+      "description": "Personal vocabulary cards with spaced repetition state"
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "Recurring mistakes tracked for targeted spaced-repetition drills"
+    },
+    "/users/{userId}/pronunciations/{attemptId}": {
+      "schema": { "$ref": "#/entities/PronunciationAttempt" },
+      "description": "Pronunciation Lab recordings analysis history"
+    },
+    "/users/{userId}/grammarProgress/{topicId}": {
+      "schema": { "$ref": "#/entities/GrammarProgress" },
+      "description": "Grammar Detective topic mastery and discovery progress"
+    },
+    "/users/{userId}/conversations/{sessionId}": {
+      "schema": { "$ref": "#/entities/ConversationRecord" },
+      "description": "Conversation Arena completed scenario summaries"
+    }
+  }
+}
