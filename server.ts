@@ -1,4 +1,5 @@
-import express, { Request, Response } from 'express';
+import express from 'express';
+import type { Request, Response } from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
@@ -1168,8 +1169,10 @@ app.post('/api/vocabulary/check-sentence', async (req: Request, res: Response) =
 
 async function startServer() {
   const port = Number(process.env.PORT) || 3000;
+  const isProd =
+    process.env.NODE_ENV === 'production' || process.env.npm_lifecycle_event === 'start';
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
